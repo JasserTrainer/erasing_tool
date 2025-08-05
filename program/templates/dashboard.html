@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+</head>
+
+<body class="bg-gray-100 min-h-screen flex">
+
+  <!-- Sidebar -->
+  <aside class="w-64 bg-white shadow-md min-h-screen p-6 space-y-6">
+    <h2 class="text-2xl font-bold text-blue-600 mb-8">Data Tool</h2>
+
+    <nav class="space-y-3">
+      <a href="/account"
+        class="block py-2 px-4 rounded-lg bg-blue-100 text-blue-700 font-semibold">My Account</a>
+      <a href="/recovery" class="block py-2 px-4 rounded-lg hover:bg-gray-100">Recovery</a>
+      <a href="/erasing" class="block py-2 px-4 rounded-lg hover:bg-gray-100">Erase</a>
+      <a href="/history" class="block py-2 px-4 rounded-lg hover:bg-gray-100">History</a>
+      <a href="/Logout" class="block py-2 px-4 rounded-lg text-red-600 hover:bg-red-100">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="flex-1 p-8 space-y-6">
+
+    <!-- Manage Profile Form -->
+    <div class="bg-white shadow-md rounded-2xl p-6">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">My Profile</h2>
+      <form method="post">
+        {% csrf_token %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <!-- First Name -->
+          <div>
+            <label class="block text-gray-600 mb-1">First Name</label>
+            <input type="text" name="first_name" value="{{ user.first_name }}"
+              class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" readonly>
+          </div>
+          <!-- Last Name -->
+          <div>
+            <label class="block text-gray-600 mb-1">Last Name</label>
+            <input type="text" name="last_name" value="{{ user.last_name }}"
+              class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" readonly>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-4">
+          <label class="block text-gray-600 mb-1">Email</label>
+          <input type="email" name="email" value="{{ user.email }}"
+            class="w-full px-4 py-2 border rounded-lg bg-gray-100 text-gray-600" readonly>
+        </div>
+
+
+      </form>
+    </div>
+
+    <!-- Statistic Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Recovered Files -->
+      <div class="bg-white rounded-2xl shadow-md p-6">
+        <h3 class="text-lg font-semibold text-gray-600">Recovered Operation</h3>
+        <p class="text-2xl font-bold text-blue-600 mt-2">{{ total_recovered }}</p>
+      </div>
+
+      <!-- Erased Files -->
+      <div class="bg-white rounded-2xl shadow-md p-6">
+        <h3 class="text-lg font-semibold text-gray-600">Erased Operation</h3>
+        <p class="text-2xl font-bold text-red-500 mt-2">{{ total_erased }}</p>
+      </div>
+
+      <!-- Last Login -->
+      <div class="bg-white rounded-2xl shadow-md p-6">
+        <h3 class="text-lg font-semibold text-gray-600">Last Login</h3>
+        <p class="text-2xl font-bold text-green-500 mt-2">{{ last_login }}</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Password toggle -->
+  <script>
+    function togglePassword(id) {
+      const field = document.getElementById(id);
+      field.type = field.type === 'password' ? 'text' : 'password';
+    }
+  </script>
+
+</body>
+
+</html>
